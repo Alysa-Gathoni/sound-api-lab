@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Player</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="audio-player-card">
+      <div class="album-art-section">
+        <div class="album-art-placeholder">
+          <svg
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="32" cy="32" r="32" fill="#e0c3fc" />
+            <path
+              d="M44 32C44 38.6274 38.6274 44 32 44C25.3726 44 20 38.6274 20 32C20 25.3726 25.3726 20 32 20C38.6274 20 44 25.3726 44 32Z"
+              fill="#a78bfa"
+            />
+          </svg>
+        </div>
+      </div>
+      <div class="player-content">
+        <h2 class="player-title">Audio Player</h2>
+        <div class="file-input-row">
+          <label for="audioFileInput" class="visually-hidden"
+            >Choose audio file</label
+          >
+          <input
+            type="file"
+            id="audioFileInput"
+            accept="audio/*"
+            title="Choose audio file"
+          />
+        </div>
+        <audio id="audio">
+          <source src="audio.mp3" type="audio/mpeg" />
+        </audio>
+        <div class="main-controls-row">
+          <button id="skipBack" title="Skip Backward 10s" class="icon-btn">
+            ⏮️
+          </button>
+          <button id="playPause" class="play-btn" aria-label="Play/Pause">
+            <span id="playPauseIcon">▶️</span>
+          </button>
+          <button id="skipForward" title="Skip Forward 10s" class="icon-btn">
+            ⏭️
+          </button>
+          <button id="loop" title="Loop" class="icon-btn">🔁</button>
+        </div>
+        <div class="progress-container">
+          <span id="time">0:00</span>
+          <label for="seek" class="visually-hidden">Seek</label>
+          <input type="range" id="seek" min="0" max="100" value="0" step="1" />
+          <span id="duration">0:00</span>
+        </div>
+        <div class="volume-speed-row">
+          <button id="mute" class="icon-btn" aria-label="Mute/Unmute">
+            <span id="muteIcon">🔊</span>
+          </button>
+          <label for="volume" class="visually-hidden">Volume</label>
+          <input
+            type="range"
+            id="volume"
+            min="0"
+            max="100"
+            step="1"
+            value="100"
+            title="Volume control"
+          />
+          <span id="volumePercent">100%</span>
+          <label for="speed" class="visually-hidden">Speed</label>
+          <select id="speed">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

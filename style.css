@@ -1,0 +1,233 @@
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e0c3fc 0%, #a78bfa 100%);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.audio-player-card {
+    background: #fff;
+    border-radius: 32px;
+    box-shadow: 0 8px 32px rgba(124,58,237,0.10), 0 2px 8px rgba(124,58,237,0.10);
+    padding: 32px 28px 28px 28px;
+    max-width: 370px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin: 24px;
+}
+
+.album-art-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.album-art-placeholder {
+    width: 96px;
+    height: 96px;
+    background: linear-gradient(135deg, #e0c3fc 0%, #a78bfa 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(124,58,237,0.10);
+    margin-bottom: 8px;
+}
+
+.player-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.player-title {
+    color: #7c3aed;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    letter-spacing: 1px;
+}
+
+.file-input-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+#audioFileInput {
+    color: #7c3aed;
+    background: #f3e8ff;
+    border-radius: 8px;
+    border: 1px solid #e9d5ff;
+    padding: 6px 10px;
+    font-size: 0.95rem;
+    margin: 0 auto;
+}
+
+.main-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 8px;
+}
+
+.icon-btn {
+    background: #f3e8ff;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    color: #7c3aed;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(124,58,237,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon-btn:active, .icon-btn.active {
+    background: #a78bfa;
+    color: #fff;
+    transform: scale(0.95);
+}
+.icon-btn:focus {
+    outline: 2px solid #a78bfa;
+}
+
+.play-btn {
+    background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.12);
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+    margin: 0 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.play-btn:active {
+    background: #7c3aed;
+    color: #fff;
+    transform: scale(0.96);
+}
+.play-btn:focus {
+    outline: 2px solid #a78bfa;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+#seek {
+    flex: 1;
+    accent-color: #a78bfa;
+    height: 4px;
+    background: #ede9fe;
+    border-radius: 4px;
+    transition: accent-color 0.2s;
+}
+
+#seek:focus {
+    outline: 2px solid #a78bfa;
+}
+
+#time, #duration {
+    color: #7c3aed;
+    font-size: 0.98rem;
+    font-weight: 500;
+    min-width: 44px;
+    text-align: center;
+}
+
+.volume-speed-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+#volume {
+    width: 90px;
+    accent-color: #a78bfa;
+    background: #ede9fe;
+    border-radius: 4px;
+    transition: accent-color 0.2s;
+}
+#volume:focus {
+    outline: 2px solid #a78bfa;
+}
+
+#speed {
+    border-radius: 8px;
+    border: 1px solid #e9d5ff;
+    padding: 4px 8px;
+    background: #f3e8ff;
+    color: #7c3aed;
+    font-weight: 500;
+    font-size: 0.98rem;
+}
+
+label {
+    color: #7c3aed;
+    font-weight: 500;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@media (max-width: 600px) {
+    .audio-player-card {
+        max-width: 98vw;
+        padding: 18px 4vw 18px 4vw;
+        border-radius: 18px;
+    }
+    .album-art-placeholder {
+        width: 64px;
+        height: 64px;
+    }
+    .play-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+    #volume {
+        width: 60px;
+    }
+}
